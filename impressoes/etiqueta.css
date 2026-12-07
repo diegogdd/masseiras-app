@@ -58,7 +58,8 @@
 .ft .tr.lt .tt span{display:block;text-align:center}
 .ft .tr.ms{flex:1.7;justify-content:space-between}
 .ft .tr.ms .bl{display:flex;flex:1;justify-content:space-around;align-items:center}
-.ft .tr.ms .bl i{font-style:normal;font-weight:700;font-size:3.4mm;width:7.5mm;height:7.5mm;border:.3mm solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ft .tr.ms .bl i{position:relative;box-sizing:border-box;font-style:normal;font-weight:700;font-size:3.4mm;width:8.4mm;height:8.4mm;border:.3mm solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;padding-bottom:1.5mm}
+.ft .tr.ms .bl i::after{content:attr(data-n);position:absolute;left:50%;bottom:.9mm;transform:translateX(-50%);font-size:1.4mm;font-weight:700;line-height:1;white-space:nowrap}
 .ft .tr.pl2{flex:1}
 .imp .opc{display:flex;gap:22px;flex-wrap:wrap;margin:8px 0}.imp .opc label{display:flex;flex-direction:row;align-items:center;gap:10px;font-weight:600;font-size:18px}.imp .opc input{width:26px;height:26px;min-height:0;flex:none}
 .ft .tr.lt>div{align-items:flex-start}.ft .tr.lt>.ln{align-items:center}.ft .tr.lt .tt{width:100%;padding-top:1mm}
