@@ -44,7 +44,7 @@ return `<div class=tc><div class=tr>Produto:<b>${esc(cod)}</b></div>
 <div class=tr>Fabricação:<b>${fmt(F.fab)}</b></div>
 <div class=tr>Turno<b>${tn?tn+'º':''}</b></div>
 <div class=tr>Pallet<b>${pad(n,2)}</b></div>
-<div class="tr ms">Mescla<span class=bl><i>R</i><i>C</i><i>B</i><i>F</i></span></div></div>`}
+<div class="tr ms">Mescla<span class=bl><i data-n="Realta">R</i><i data-n="Coopavel">C</i><i data-n="Bunge">B</i><i data-n="Frisia">F</i><i data-n="Roseflor">RO</i></span></div></div>`}
 function folhaFicha(ini){let h='';for(let i=0;i<POR_FOLHA;i++)h+=fichaCard(ini+i);return '<div class="pg fi"><div class=ft>'+h+'</div></div>'}
 function fichas(ini,fim){let o='';for(let k=ini;k<=fim;k+=POR_FOLHA)o+=folhaFicha(k);return o}
 const ANT={'1º turno':'3º turno','2º turno':'1º turno','3º turno':'2º turno'};
