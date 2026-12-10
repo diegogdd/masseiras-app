@@ -127,3 +127,9 @@ body:has(.tr) header .turno{font-size:clamp(26px,7.5vw,42px)}
 /* Bateladas: cartões mais compactos */
 .row{font-size:16px;gap:8px 20px;padding:10px 14px;margin-bottom:10px}.row small{font-size:13px}.row b{font-size:23px}.row .st,.row .stt{font-size:19px}.row .mesc b,.row .mesc{font-size:19px;font-weight:700}.row button.big{font-size:19px;min-height:56px;padding:10px 22px}
 .dsl{margin-bottom:10px}.dsl .row{margin-bottom:0}.dsl .dn{font-size:19px;min-width:112px}
+
+.opw{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-start;justify-content:space-between}.opw>.opc{flex:1 1 320px;min-width:0}
+#opfoto{flex:none;width:204px;min-height:0}.opimg{display:block;width:204px;height:268px;object-fit:cover;border:6px solid #000;background:#000}
+.opth{width:48px;height:64px;object-fit:cover;border-radius:6px;vertical-align:middle}
+.fbtn{display:inline-flex;align-items:center;font-weight:600;border:2px solid var(--pri);background:var(--card);color:var(--pri);border-radius:10px;padding:12px 20px;min-height:56px;cursor:pointer}
+@media(max-width:560px){#opfoto{order:-1;margin:0 auto}}
