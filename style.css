@@ -144,3 +144,9 @@ body:has(.tr) header .turno{font-size:clamp(26px,7.5vw,42px)}
 .bag em{font-style:normal;font-weight:700;font-size:12px}.bag button{min-height:44px;padding:4px 8px;font-size:14px}
 .ok{border-color:#2e7d32!important}.ag{border-color:#d98a1a!important}.bl{border-color:#b3261e!important;background:#f7d4d1!important}
 .tag{border-left:10px solid;padding:4px 8px;font-weight:700}
+.bag .logo{max-width:90%;height:44px;object-fit:contain}
+button.vaga{width:100%;border-color:#fff;color:#fff;background:transparent;border-radius:0;font-size:16px}
+.selo{color:#fff;font-weight:700;font-size:13px;padding:3px 6px;border-radius:4px}.selo.ok{background:#2e7d32}.selo.bl{background:#b3261e}
+.folha{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.folha>div{background:var(--card);width:100%;max-width:640px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.folha h3{margin:0}.ops{display:flex;flex-wrap:wrap;gap:8px}
