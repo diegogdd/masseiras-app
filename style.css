@@ -133,3 +133,14 @@ body:has(.tr) header .turno{font-size:clamp(26px,7.5vw,42px)}
 .opth{width:48px;height:64px;object-fit:cover;border-radius:6px;vertical-align:middle}
 .fbtn{display:inline-flex;align-items:center;font-weight:600;border:2px solid var(--pri);background:var(--card);color:var(--pri);border-radius:10px;padding:12px 20px;min-height:56px;cursor:pointer}
 @media(max-width:560px){#opfoto{order:-1;margin:0 auto}}
+
+/* Controle de lote de farinha: visual dos drives */
+.ruas{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:14px 0}.ruas button{padding:6px}.ruas small{display:block;font-weight:400}
+.sentido{display:flex;justify-content:space-between;color:var(--mut);padding-left:56px}
+.drive{display:grid;grid-template-columns:48px minmax(540px,1fr);gap:0 8px;align-items:end;overflow-x:auto;background:#2b3238;color:#fff;padding:14px 10px;border-radius:6px}
+.andar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;border-bottom:10px solid #d9531e;padding:12px 8px 0;border-left:5px solid #9aa4ad;border-right:5px solid #9aa4ad}
+.bag,.vaga{min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:14px;overflow-wrap:anywhere;padding:6px 3px}
+.vaga{border:2px dashed #69747d;color:#9aa4ad}.bag{color:#14202b;background:#f4f4f0;border-radius:22px 22px 6px 6px;border-bottom:12px solid}
+.bag em{font-style:normal;font-weight:700;font-size:12px}.bag button{min-height:44px;padding:4px 8px;font-size:14px}
+.ok{border-color:#2e7d32!important}.ag{border-color:#d98a1a!important}.bl{border-color:#b3261e!important;background:#f7d4d1!important}
+.tag{border-left:10px solid;padding:4px 8px;font-weight:700}
