@@ -1,5 +1,5 @@
 // Controle de lote de farinha: Almoxarifado, Ponte rolante e Líder
-const AND=['','Piso','Meio','Topo'],bSt=b=>b.saldo===true?['ok','Liberado']:b.saldo===false?['bl','Bloqueado (sem saldo)']:['bl','Bloqueado (aguarda líder)'];
+const AND=['','Piso','Meio','Topo'],bSt=b=>b.saldo===true?['ok','Liberado']:b.saldo===false?['bl','Sem saldo']:['bl','Sem saldo (aguarda líder)'];
 const pilha=(r,a)=>S.AL.bags.filter(b=>b.rua===r&&b.andar===a).sort((x,y)=>x.pos-y.pos);
 const onde=b=>`Rua ${b.rua}, ${AND[b.andar].toLowerCase()}`,nomeL=b=>`${esc(b.moinho)} ${esc(b.lote)}`;
 // lote mais antigo com outro lote colocado na frente
@@ -7,7 +7,7 @@ const presos=()=>S.AL.bags.filter(b=>pilha(b.rua,b.andar).some(f=>f.pos>b.pos&&(
 function drawLotes(){const p=S.perfil,D=S.AL,r=S.rua=S.rua||1;
 const ruas=Array.from({length:13},(_,i)=>i+1).map(n=>{const q=D.bags.filter(b=>b.rua===n).length;return `<button class="${n===r?'sel':''}" onclick="S.rua=${n};drawLotes()">Rua ${n}<small>${q}/18</small></button>`}).join('');
 const drive=[3,2,1].map(a=>{const l=pilha(r,a);return `<b>${AND[a]}</b><div class=andar>${[1,2,3,4,5,6].map(i=>{const b=l.find(x=>x.pos===i);if(!b)return p==='almox'?`<button class=vaga onclick="aAbre(${a},${i})">+ Armazenar</button>`:'<div class=vaga>Livre</div>';const c=b.saldo?'ok':'bl',frente=b===l[l.length-1];
-return `<div class="bag ${c}">${logo(b.moinho)}<span>Lote: <b>${esc(b.lote)}</b></span><span class="selo ${c}">${b.saldo?'Liberado':'Bloqueado'}</span>${frente&&p==='farinha'&&b.saldo?`<button onclick="aRetira(${b.id})">Retirar</button>`:''}${frente&&p==='almox'?`<button onclick="aApaga(${b.id})">Excluir</button>`:''}</div>`}).join('')}</div><div class=saida>${a===1?'<img src="/img/paleteira.png" alt="Paleteira saindo com um bag">':''}</div>`}).join('');
+return `<div class="bag ${c}">${logo(b.moinho)}<span class=lote>Lote:<b>${esc(b.lote)}</b></span><span class="selo ${c}">${b.saldo?'Liberado':'Sem Saldo'}</span>${frente&&p==='farinha'&&b.saldo?`<button onclick="aRetira(${b.id})">Retirar</button>`:''}${frente&&p==='almox'?`<button onclick="aApaga(${b.id})">Excluir</button>`:''}</div>`}).join('')}</div><div class=saida>${a===1?'<img src="/img/paleteira.png" alt="Paleteira saindo com um bag">':''}</div>`}).join('');
 const G={};D.bags.forEach(b=>(G[b.moinho+'|'+b.lote]=G[b.moinho+'|'+b.lote]||[]).push(b));
 const lider1=p==='lider'&&S.turno!=='3º turno';S.GL=Object.values(G).sort((a,b)=>(a[0].saldo==null?0:1)-(b[0].saldo==null?0:1));
 const lotes=S.GL.map((l,i)=>{const [c,t]=bSt(l[0]),loc={};l.forEach(b=>loc[onde(b)]=(loc[onde(b)]||0)+1);

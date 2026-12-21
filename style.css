@@ -159,3 +159,9 @@ main.lt2{max-width:1500px}
 .andar{border-right:0}.saida{align-self:end}.saida img{display:block;width:100%}
 .bag{background:url(/img/bag.png) center bottom/100% 100% no-repeat!important;border:0;border-radius:0;min-height:180px;padding:44px 10px 16px;gap:3px}
 .bag .logo{max-width:65%;height:38px;mix-blend-mode:multiply}.bag span{font-size:13px}.vaga{min-height:180px}
+.saida img{background:#fff;border-radius:6px;padding:8px;box-sizing:border-box;border-bottom:10px solid #d9531e}
+/* lote em destaque; impede o navegador do tablet de escurecer a tela dos drives */
+:root:has(main.lt2){color-scheme:only light}
+.bag{padding-left:3px;padding-right:3px}
+.bag .lote{display:block;background:#14202b;color:#ffd400;border-radius:6px;padding:3px 6px;font-size:14px;line-height:1.15;font-weight:700}
+.bag .lote b{display:block;font-size:21px;white-space:nowrap}
