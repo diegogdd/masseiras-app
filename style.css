@@ -165,3 +165,7 @@ main.lt2{max-width:1500px}
 .bag{padding-left:3px;padding-right:3px}
 .bag .lote{display:block;background:#14202b;color:#ffd400;border-radius:6px;padding:3px 6px;font-size:14px;line-height:1.15;font-weight:700}
 .bag .lote b{display:block;font-size:21px;white-space:nowrap}
+.bag .selo.bl{background:#b3261e!important;color:#fff}
+button.vaga.marcada{border:3px solid #ffd400;background:#ffd400;color:#14202b}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:3px solid var(--pri);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.lt2.marcando{padding-bottom:200px}

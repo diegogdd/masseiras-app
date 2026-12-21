@@ -331,7 +331,7 @@ if(error)return document.getElementById('er').textContent=error.message;S.token=
 async function resumoFechando(){const r=await rpc('historico_dia',{p_dia:S.E.fechando.id}),m=sum(r.bateladas.filter(b=>b.status==='Finalizada')),pk=await pacDia(r.dia.data,r.dia.turno,m.t),nb=r.bateladas.filter(b=>b.status==='Batendo').length;
 A.innerHTML=head()+nav()+`<main><h2>Produção do Dia</h2><p><b>Turno encerrado.</b> ${nb} massa${nb==1?'':'s'} ainda ${nb==1?'está':'estão'} batendo, aguardando o próximo turno finalizar. O total pode aumentar.</p>${metaHtml(r.dia.meta,m.t,'Meta não definida neste dia')}${stats(m,pk)}${S.perfil==='lider'?`<h3>Bateladas</h3>${tabela(r.bateladas.slice().reverse(),1)}`:''}</main>`}
 function verDia(id){S.hid=id;go('hdia')}
-function sair(){S.token=null;S.E=null;S.PLmsg='';S.PF=null;S.PL=null;S.PE=null;S.as=null;S.ap=null;S.ac=null;go('login')}
+function sair(){S.sel=null;S.token=null;S.E=null;S.PLmsg='';S.PF=null;S.PL=null;S.PE=null;S.as=null;S.ap=null;S.ac=null;go('login')}
 async function inicia(){S.mode=S.E.dia?'':'iniciar';go(S.E.dia?'main':'prod')}
 async function pick(id){await rpc(S.E.dia?'trocar_produto':'iniciar_dia',{p_produto:id});go('main')}
 const opSel=(id,v,l,on)=>`<label>${id==='op'?'Nome':'Responsável (embalamento)'}<select id=${id} onchange="${on}"><option value="">Escolha o operador</option>${l.map(n=>`<option ${n===v?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
