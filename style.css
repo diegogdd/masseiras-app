@@ -150,3 +150,12 @@ button.vaga{width:100%;border-color:#fff;color:#fff;background:transparent;borde
 .folha{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .folha>div{background:var(--card);width:100%;max-width:640px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
 .folha h3{margin:0}.ops{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Bags, saída com paleteira e corredor das ruas */
+main.lt2{max-width:1500px}
+.corredor{display:flex;align-items:center;gap:8px;margin:14px 0}.corredor>span{font-weight:700;white-space:nowrap;font-size:16px}
+.corredor .ruas{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;margin:0;overflow-x:auto;padding:3px}.corredor .ruas button{flex:1 0 58px;padding:6px 2px;font-size:14px}
+.drive{grid-template-columns:48px minmax(660px,1fr) 150px}.sentido{padding-right:150px}
+.andar{border-right:0}.saida{align-self:end}.saida img{display:block;width:100%}
+.bag{background:url(/img/bag.png) center bottom/100% 100% no-repeat!important;border:0;border-radius:0;min-height:180px;padding:44px 10px 16px;gap:3px}
+.bag .logo{max-width:65%;height:38px;mix-blend-mode:multiply}.bag span{font-size:13px}.vaga{min-height:180px}
