@@ -180,3 +180,17 @@ button.vaga.marcada{border:3px solid #ffd400;background:#ffd400;color:#14202b}
 .bag .logo{padding-top:68px;height:54px;max-width:min(78%,104px)}
 .vaga{min-height:236px}
 .bag .logo{height:70px;max-width:min(88%,124px);padding-top:60px}
+
+/* Compacto: os 3 andares cabem na altura da tela (computador e tablet) */
+.drive{--h:clamp(112px,calc((100vh - 190px)/3),180px);padding:6px 8px}
+.drive .andar{padding:4px 6px 0;border-bottom-width:7px;gap:6px}
+.drive .vaga,.drive .bag{box-sizing:border-box;min-height:0;height:var(--h)}
+.drive .bag{position:relative;gap:0;padding:0 2px 6px;background-size:auto calc(100% - 26px)!important;background-position:center bottom 2px!important}
+.drive .bag .lote{display:flex;flex-wrap:wrap;gap:0 4px;justify-content:center;align-items:baseline;padding:1px 5px;font-size:11px;line-height:1.2}
+.drive .bag .lote b{font-size:15px}
+.drive .bag .logo{box-sizing:border-box;margin:auto 0;padding:calc(var(--h)*.13) 0 0;height:calc(var(--h)*.42);max-width:min(85%,110px)}
+.drive .bag .selo{font-size:11px;padding:2px 5px}
+.drive .bag button{position:absolute;right:0;top:34%;min-height:32px;padding:2px 6px;font-size:12px}
+.drive .saida img{max-height:var(--h);object-fit:contain}
+main.lt2 h2{font-size:20px;margin:6px 0}
+.corredor{margin:6px 0}.corredor .ruas button{padding:3px 2px}
