@@ -179,3 +179,4 @@ button.vaga.marcada{border:3px solid #ffd400;background:#ffd400;color:#14202b}
 .bag{background:url(/img/bag2.png) center bottom 6px/min(100%,136px) auto no-repeat!important;min-height:236px}
 .bag .logo{padding-top:68px;height:54px;max-width:min(78%,104px)}
 .vaga{min-height:236px}
+.bag .logo{height:70px;max-width:min(88%,124px);padding-top:60px}
