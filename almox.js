@@ -30,7 +30,7 @@ function aFecha(){const e=document.getElementById('folha');if(e)e.remove()}
 const lotesDe=m=>{const u=new Set(S.AL.usados.filter(x=>x.moinho===m).map(x=>x.lote));return [...new Set(S.AL.bags.filter(b=>b.moinho===m).map(b=>b.lote))].map(l=>[l,u.has(l)]).sort((a,b)=>b[1]-a[1])};
 function aFolha(){aFecha();const n=S.nv,d=document.createElement('div');d.id='folha';d.className='folha';d.onclick=e=>{if(e.target===d)aFecha()};
 d.innerHTML=`<div><h3>${n.multi?'Vários bags do mesmo lote':`Rua ${n.rua}, ${AND[n.andar].toLowerCase()}, posição ${n.pos} (1 = fundo)`}</h3><b>Moinho</b><div class=ops>${S.AL.moinhos.map((m,i)=>`<button class="${n.moinho===m?'sel':''}" onclick="aMoinho(${i})">${esc(m)}</button>`).join('')}</div>
-${n.moinho?`<b>Lotes em estoque</b><div class=ops>${lotesDe(n.moinho).map(([l,u],i)=>`<button class="${n.lote===l?'sel':''}" onclick="aLote(${i})">${esc(l)}${u?' (em uso)':''}</button>`).join('')||'<span>Nenhum</span>'}</div><label>Ou digite um lote novo<input id=novo autocomplete=off oninput="S.nv.lote=this.value;this.closest('.folha').querySelectorAll('.ops+b+.ops button').forEach(x=>x.classList.remove('sel'))"></label>`:''}
+${n.moinho?`<b>Lotes em estoque</b><div class=ops>${lotesDe(n.moinho).map(([l,u],i)=>`<button class="${n.lote===l?'sel':''}" onclick="aLote(${i})">${esc(l)}${u?' (em uso)':''}</button>`).join('')||'<span>Nenhum</span>'}</div><label>Ou digite um lote novo<input id=novo autocomplete=off oninput="S.nv.lote=this.value;this.closest('.folha').querySelectorAll('.ops+b+.ops button').forEach(x=>x.classList.remove('sel'))"></label><button onclick=aLerQR()>📷 Ler QR Code com a câmera</button>`:''}
 <button class=big onclick=aEntra()>${n.multi?'Escolher posições':'Armazenar bag'}</button><button onclick=aFecha()>Cancelar</button></div>`;document.body.appendChild(d)}
 function aMoinho(i){S.nv.moinho=S.AL.moinhos[i];S.nv.lote='';aFolha()}
 function aLote(i){S.nv.lote=lotesDe(S.nv.moinho)[i][0];aFolha()}
@@ -50,3 +50,14 @@ async function aApaga(id){if(confirm('Excluir este cadastro? Use somente se foi 
 async function aSaldo(i,ok){const b=S.GL[i][0];if(confirm(`${b.moinho} ${b.lote}: ${ok?'TEM':'NÃO tem'} saldo sistêmico?`)){await rpc('alm_saldo',{p_moinho:b.moinho,p_lote:b.lote,p_saldo:ok});R()}}
 setInterval(()=>{if(S.v==='lotes'&&S.token&&!document.hidden&&!/INPUT|SELECT/.test(document.activeElement.tagName))R()},20000);
 if(S.v==='lotes')R();
+
+// leitura do lote por QR Code (a biblioteca só é baixada no primeiro uso)
+const carregaQR=()=>window.jsQR?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+async function aLerQR(){if(document.getElementById('camera'))return;
+const d=document.createElement('div');d.id='camera';d.className='camera';d.innerHTML='<p>Aponte a câmera para o QR Code do lote</p><video playsinline muted></video><button class=big>Cancelar</button>';document.body.appendChild(d);
+let cam,vivo=true;const fim=()=>{vivo=false;if(cam)cam.getTracks().forEach(t=>t.stop());d.remove()};d.querySelector('button').onclick=fim;
+try{await carregaQR();cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});if(!vivo)return fim();
+const v=d.querySelector('video');v.srcObject=cam;await v.play();const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+(function le(){if(!vivo)return;if(v.videoWidth){c.width=v.videoWidth;c.height=v.videoHeight;x.drawImage(v,0,0);const q=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+if(q&&q.data.trim()){const i=document.getElementById('novo');fim();if(i){i.value=q.data.trim();i.dispatchEvent(new Event('input'))}return}}setTimeout(le,150)})()}
+catch(e){if(vivo){fim();alert('Não foi possível abrir a câmera. Permita o acesso nas configurações do navegador ou digite o lote.')}}}

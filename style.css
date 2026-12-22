@@ -194,3 +194,5 @@ button.vaga.marcada{border:3px solid #ffd400;background:#ffd400;color:#14202b}
 .drive .saida img{max-height:var(--h);object-fit:contain}
 main.lt2 h2{font-size:20px;margin:6px 0}
 .corredor{margin:6px 0}.corredor .ruas button{padding:3px 2px}
+.camera{position:fixed;inset:0;z-index:30;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
+.camera video{width:100%;max-width:640px;max-height:65vh;border:3px solid #ffd400;border-radius:12px}
