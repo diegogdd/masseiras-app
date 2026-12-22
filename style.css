@@ -175,3 +175,7 @@ button.vaga.marcada{border:3px solid #ffd400;background:#ffd400;color:#14202b}
 .bag{justify-content:flex-start;min-height:245px;padding-top:2px;padding-bottom:12px;background-size:100% calc(100% - 52px)!important}
 .bag .logo{margin:auto 0;padding-top:28px;box-sizing:content-box;height:64px;max-height:none;max-width:78%;object-fit:contain}
 .vaga{min-height:245px}
+/* lote encostado no bag; bag2.png é a imagem sem margem vazia */
+.bag{background:url(/img/bag2.png) center bottom 6px/min(100%,136px) auto no-repeat!important;min-height:236px}
+.bag .logo{padding-top:68px;height:54px;max-width:min(78%,104px)}
+.vaga{min-height:236px}
