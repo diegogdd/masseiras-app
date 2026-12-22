@@ -169,3 +169,5 @@ main.lt2{max-width:1500px}
 button.vaga.marcada{border:3px solid #ffd400;background:#ffd400;color:#14202b}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:3px solid var(--pri);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
 .lt2.marcando{padding-bottom:200px}
+.bag.velho{border:4px solid #00c8ff!important;border-radius:10px;box-shadow:0 0 10px #00c8ff}
+.alerta{border-color:#b3261e!important;background:#fdeceb;color:#14202b;font-size:19px}
