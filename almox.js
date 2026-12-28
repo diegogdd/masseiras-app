@@ -4,16 +4,17 @@ const pilha=(r,a)=>S.AL.bags.filter(b=>b.rua===r&&b.andar===a).sort((x,y)=>x.pos
 const LOC={101:'Produção',102:'Corredor',103:'Almoxarifado'},onde=b=>LOC[b.rua]||`Rua ${b.rua}, ${AND[b.andar].toLowerCase()}`,nomeL=b=>`${esc(b.moinho)}${b.tipo?' '+esc(b.tipo):''} ${esc(b.lote)}`;
 const chaveT=b=>`${b.moinho}|${b.lote}|${b.tipo}`,classeT=t=>t==='Integral'?'integral':t==='E2'?'e2':'';
 const tiposDe=m=>{const k=m.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return k.includes('coopavel')?['Francês','E2']:k.includes('frisia')?['Integral']:[]};
-// lote mais antigo com outro lote colocado na frente
-const presos=()=>S.AL.bags.filter(b=>b.rua<100&&pilha(b.rua,b.andar).some(f=>f.pos>b.pos&&(f.moinho!==b.moinho||f.lote!==b.lote)));
 const chave=b=>b.moinho+'|'+b.lote;
-function loteVelho(r){const L=S.AL.bags.filter(b=>b.rua===r);if(new Set(L.map(chave)).size<2)return null;
-const ini=k=>Math.min(...S.AL.bags.filter(b=>chave(b)===k).map(b=>Date.parse(b.entrada_em)));return [...new Set(L.map(chave))].sort((a,b)=>ini(a)-ini(b))[0]}
-function drawLotes(){const p=S.perfil,D=S.AL,r=S.rua=S.rua||1;
+// lotes mais antigos da rua: só compara lotes do MESMO moinho
+function lotesVelhos(r){const M={};S.AL.bags.filter(b=>b.rua===r).forEach(b=>(M[b.moinho]=M[b.moinho]||new Set).add(chave(b)));
+const ini=k=>Math.min(...S.AL.bags.filter(b=>chave(b)===k).map(b=>Date.parse(b.entrada_em)));
+return new Set(Object.values(M).filter(s=>s.size>1).map(s=>[...s].sort((a,b)=>ini(a)-ini(b))[0]))}
+function drawLotes(){const p=S.perfil,D=S.AL,vazio=n=>n>100&&p!=='almox'&&!D.bags.some(b=>b.rua===n);
+const r=S.rua=!S.rua||vazio(S.rua)?1:S.rua,velhos=lotesVelhos(r);
 const nq=n=>D.bags.filter(b=>b.rua===n).length,achou=n=>S.hl&&D.bags.some(b=>b.rua===n&&chaveT(b)===S.hl);
-const botao=(n,nome,q,col)=>`<button class="${n===r?'sel':''} ${achou(n)?'achou':''}" style="${col}" onclick="S.rua=${n};drawLotes()">${nome}<small>${q}</small></button>`;
+const botao=(n,nome,q,col)=>`<button class="${n===r?'sel':''} ${achou(n)?'achou':''}" style="${col}" onclick="S.rua=${n};drawLotes()" ${vazio(n)?'disabled':''}>${nome}<small>${q}</small></button>`;
 const ruas=Array.from({length:9},(_,i)=>botao(i+1,'Rua '+(i+1),nq(i+1)+'/18','grid-row:1')).join('')+[[101,'1'],[102,'2/7'],[103,'9']].map(([n,c])=>botao(n,LOC[n],nq(n)+' bags',`grid-row:2;grid-column:${c}`)).join('');
-const card=(b,frente)=>{const c=b.saldo?'ok':'bl';return `<div class="bag ${c} ${classeT(b.tipo)} ${b.rua<100&&chave(b)===loteVelho(r)?'velho':''} ${S.hl===chaveT(b)?'achou':''}"><span class=lote>Lote:<b>${esc(b.lote)}</b></span>${b.tipo?`<span class=tipo>${esc(b.tipo)}</span>`:''}${logo(b.moinho)}<span class="selo ${c}">${b.saldo?'Liberado':'Sem Saldo'}</span>${frente&&p==='farinha'&&b.saldo?`<button onclick="aRetira(${b.id})">Retirar</button>`:''}${frente&&p==='almox'?`<button onclick="aApaga(${b.id})">Excluir</button>`:''}</div>`};
+const card=(b,frente)=>{const c=b.saldo?'ok':'bl';return `<div class="bag ${c} ${classeT(b.tipo)} ${b.rua<100&&velhos.has(chave(b))?'velho':''} ${S.hl===chaveT(b)?'achou':''}"><span class=lote>Lote:<b>${esc(b.lote)}</b></span>${b.tipo?`<span class=tipo>${esc(b.tipo)}</span>`:''}${logo(b.moinho)}<span class="selo ${c}">${b.saldo?'Liberado':'Sem Saldo'}</span>${frente&&p==='farinha'&&b.saldo?`<button onclick="aRetira(${b.id})">Retirar</button>`:''}${frente&&p==='almox'?`<button onclick="aApaga(${b.id})">Excluir</button>`:''}</div>`};
 const drive=r>100?D.bags.filter(b=>b.rua===r).map(b=>card(b,true)).join('')+(p==='almox'&&!S.sel?`<button class=vaga onclick="aAbre(1,0)">+ Armazenar</button>`:''):[3,2,1].map(a=>{const l=pilha(r,a);return `<b>${AND[a]}</b><div class=andar>${[1,2,3,4,5,6].map(i=>{const b=l.find(x=>x.pos===i);if(!b&&p==='almox'&&S.sel){const m=S.sel.pos.includes(`${r}-${a}-${i}`);return `<button class="vaga ${m?'marcada':''}" onclick="aMarca(${a},${i})">${m?'✓ Marcado':'Marcar'}</button>`}if(!b)return p==='almox'?`<button class=vaga onclick="aAbre(${a},${i})">+ Armazenar</button>`:'<div class=vaga>Livre</div>';return card(b,b===l[l.length-1])}).join('')}</div><div class=saida>${a===1?'<img src="/img/paleteira.png" alt="Paleteira saindo com um bag">':''}</div>`}).join('');
 const G={};D.bags.forEach(b=>(G[chaveT(b)]=G[chaveT(b)]||[]).push(b));
 if(S.hl&&!G[S.hl])S.hl=null;S.HL=Object.keys(G);
@@ -21,12 +22,10 @@ const filtros=S.HL.map((k,i)=>{const b=G[k][0];return `<button class="${classeT(
 const lider1=p==='lider'&&S.turno!=='3º turno';S.GL=Object.values(G).sort((a,b)=>(a[0].saldo==null?0:1)-(b[0].saldo==null?0:1));
 const lotes=S.GL.map((l,i)=>{const [c,t]=bSt(l[0]),loc={};l.forEach(b=>loc[onde(b)]=(loc[onde(b)]||0)+1);
 return `<tr><td><b>${nomeL(l[0])}</b><td>${l.length}<td>${Object.entries(loc).map(([k,v])=>`${k} (${v})`).join('<br>')}<td><span class="tag ${c}">${t}</span>${lider1?`<td><button onclick="aSaldo(${i},true)">Tem saldo</button> <button onclick="aSaldo(${i},false)">Sem saldo</button>`:''}</tr>`}).join('');
-const pr=presos();
 A.innerHTML=head()+`<nav>${p==='lider'?`<button onclick="go('resumo')">Voltar</button>`:p==='farinha'?`<button onclick="go('farinha')">Silos e moegas</button>`:''}<button onclick="R()">Atualizar</button><button onclick="sair()">Sair</button></nav><main class="lt2 ${p==='almox'&&S.sel?'marcando':''}"><h2>Controle de lote de farinha</h2>
 ${p==='almox'&&!S.sel?'<button class=big onclick=aVarios()>Armazenar vários bags</button>':''}
-<div class=filtros>${filtros}</div><div class=corredor><span>← JBT</span><div class=ruas>${ruas}</div><span>Almoxarifado →</span></div>${r<100&&loteVelho(r)?'<div class="balao alerta"><b>Atenção: Mais de um lote nessa rua.</b> O lote mais antigo está com a borda azul.</div>':''}${r<100?'<div class=sentido><span>Fundo</span><span>Frente (saída)</span></div>':`<h3>${LOC[r]}</h3>${S.sel?'<p>Aqui não há posições para marcar: cancele e use + Armazenar.</p>':''}`}<div class="drive ${r>100?'chao':''}">${drive}</div>
-${pr.length?`<div class=balao><b>Bags com outro lote na frente:</b>${[...new Set(pr.map(b=>`<div>${onde(b)}: ${nomeL(b)}</div>`))].join('')}</div>`:''}
-<h3>Lotes armazenados</h3><div class=wrap><table><tr><th>Moinho e lote<th>Bags<th>Onde está<th>Saldo${lider1?'<th>Informar':''}</tr>${lotes||'<tr><td colspan=5>Nenhum bag armazenado.</tr>'}</table></div>
+<h3>Lotes em estoque</h3><div class=filtros>${filtros}</div><div class=corredor><span>← JBT</span><div class=ruas>${ruas}</div><span>Almoxarifado →</span></div>${r<100&&velhos.size?'<div class="balao alerta"><b>Atenção: Mais de um lote do mesmo moinho nessa rua.</b> O lote mais antigo está com a borda azul.</div>':''}${r<100?'<div class=sentido><span>Fundo</span><span>Frente (saída)</span></div>':`<h3>${LOC[r]}</h3>${S.sel?'<p>Aqui não há posições para marcar: cancele e use + Armazenar.</p>':''}`}<div class="drive ${r>100?'chao':''}">${drive}</div>
+${p==='lider'?`<h3>Lotes armazenados</h3><div class=wrap><table><tr><th>Moinho e lote<th>Bags<th>Onde está<th>Saldo${lider1?'<th>Informar':''}</tr>${lotes||'<tr><td colspan=5>Nenhum bag armazenado.</tr>'}</table></div>`:''}
 ${p==='lider'?`<h3>Bags usados no ${esc(S.turno)}</h3><label>Dia<input type=date value="${S.acd||''}" onchange="S.acd=this.value;R()"></label><p><b>${S.AC.length}</b> bags</p><div class=wrap><table><tr><th>Hora<th>Moinho e lote<th>Posição</tr>${S.AC.map(b=>`<tr><td>${hm(b.saida_em)}<td>${nomeL(b)}<td>${onde(b)}</tr>`).join('')}</table></div>`:''}</main>${p==='almox'&&S.sel?`<div class=barra><b>${esc(S.sel.moinho)} · lote ${esc(S.sel.lote)}: ${S.sel.pos.length} marcados</b>${r<100?`<button onclick=aRuaToda()>Marcar vagas da rua ${r}</button>`:''}<button class=big onclick=aGrava()>Armazenar</button><button onclick="S.sel=null;drawLotes()">Cancelar</button></div>`:''}`}
 V.lotes=async()=>{if(!['almox','farinha','lider'].includes(S.perfil))return go(home0());S.AL=await rpc('alm_estado');if(S.perfil==='lider')S.AC=await rpc('alm_consumo',{p_data:S.acd||null});drawLotes()};
 // folha de cadastro que sobe do rodapé
@@ -60,7 +59,12 @@ await rpc('alm_entrar_varios',{p_posicoes:P,p_moinho:v.moinho,p_lote:v.lote,p_ti
 async function aRetira(id){if(confirm('Confirmar a retirada deste bag?')){try{await rpc('alm_sair',{p_id:id})}finally{R()}}}
 async function aApaga(id){if(confirm('Excluir este cadastro? Use somente se foi lançado errado.')){await rpc('alm_sair',{p_id:id,p_excluir:true});R()}}
 async function aSaldo(i,ok){const b=S.GL[i][0];if(confirm(`${b.moinho} ${b.lote}: ${ok?'TEM':'NÃO tem'} saldo sistêmico?`)){await rpc('alm_saldo',{p_moinho:b.moinho,p_lote:b.lote,p_saldo:ok});R()}}
-setInterval(()=>{if(S.v==='lotes'&&S.token&&!document.hidden&&!/INPUT|SELECT/.test(document.activeElement.tagName))R()},20000);
+const podeAtualizar=()=>S.v==='lotes'&&S.token&&!document.hidden&&!document.getElementById('folha')&&!document.getElementById('camera')&&!/INPUT|SELECT/.test(document.activeElement.tagName);
+// só redesenha se algo mudou, e mantém a rolagem
+async function aAtualiza(){if(!podeAtualizar())return;const E=await rpcQ('alm_estado'),C=S.perfil==='lider'?await rpcQ('alm_consumo',{p_data:S.acd||null}):null;
+if(!E||!podeAtualizar()||(JSON.stringify(E)===JSON.stringify(S.AL)&&(!C||JSON.stringify(C)===JSON.stringify(S.AC))))return;
+S.AL=E;if(C)S.AC=C;const x=document.querySelector('.drive')?.scrollLeft||0,y=scrollY;drawLotes();const d=document.querySelector('.drive');if(d)d.scrollLeft=x;scrollTo(0,y)}
+setInterval(aAtualiza,15000);
 if(S.v==='lotes')R();
 
 // leitura do lote por QR Code (a biblioteca só é baixada no primeiro uso)

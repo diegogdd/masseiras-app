@@ -369,7 +369,12 @@ if(!r.ok)return alert('Não foi possível gerar o Excel: '+await r.text());const
 const massasHtml=()=>{const M=S.FM;if(M==null)return '<div class=meta><span>Contagem de massas indisponível</span></div>';return M.length?`<div class=meta>${M.map(d=>`<span>Massas produzidas · ${esc(d.turno)}<b>${d.total}</b></span>`).join('')}</div>`:'<div class=meta><span>Nenhuma produção em andamento nas masseiras</span></div>'};
 async function fetchMassas(){try{const {data,error}=await sb.rpc('farinha_massas',{p_token:S.token});return error?null:data}catch(e){return null}}
 async function atualizaMassas(){S.FM=await fetchMassas();const e=document.getElementById('fm2');if(e)e.innerHTML=massasHtml()}
-setInterval(()=>{if(PERFIL==='farinha'&&S.v==='farinha'&&S.token)atualizaMassas()},30000);
+// a cada 15 s atualiza a tela toda; se o operador estiver preenchendo algo, atualiza só a contagem de massas
+const fOcupado=()=>{const e=document.getElementById('fab');return !!S.ft||/INPUT|SELECT/.test(document.activeElement.tagName)||!!(e&&e.value!==e.defaultValue)};
+async function fAtualiza(){if(PERFIL!=='farinha'||S.v!=='farinha'||!S.token||document.hidden)return;
+  if(fOcupado())return atualizaMassas();const F=await rpcQ('farinha_estado'),M=await fetchMassas();if(S.v!=='farinha'||!S.token)return;if(fOcupado())return atualizaMassas();
+  if(F)S.F=F;S.FM=M;const y=scrollY;drawFarinha();scrollTo(0,y)}
+setInterval(fAtualiza,15000);
 // ---- Transpaleteira: o campo Horário acompanha a hora atual sozinho (se o operador não mexeu nele) ----
 function pHora(){if(PERFIL!=='transpaleteira'||S.v!=='pallet'||!S.token)return;const e=document.getElementById('ph');if(e&&!e.dataset.m&&document.activeElement!==e){const h=hhmm();if(e.value!==h)e.value=h}}
 let pBusy=false;
