@@ -7,12 +7,9 @@ const tiposDe=m=>{const k=m.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 // lote mais antigo com outro lote colocado na frente
 const presos=()=>S.AL.bags.filter(b=>b.rua<100&&pilha(b.rua,b.andar).some(f=>f.pos>b.pos&&(f.moinho!==b.moinho||f.lote!==b.lote)));
 const chave=b=>b.moinho+'|'+b.lote;
-// lotes mais antigos da rua: só compara lotes do MESMO moinho
-function lotesVelhos(r){const M={};S.AL.bags.filter(b=>b.rua===r).forEach(b=>(M[b.moinho]=M[b.moinho]||new Set).add(chave(b)));
-const ini=k=>Math.min(...S.AL.bags.filter(b=>chave(b)===k).map(b=>Date.parse(b.entrada_em)));
-return new Set(Object.values(M).filter(s=>s.size>1).map(s=>[...s].sort((a,b)=>ini(a)-ini(b))[0]))}
-function drawLotes(){const p=S.perfil,D=S.AL,vazio=n=>n>100&&p!=='almox'&&!D.bags.some(b=>b.rua===n);
-const r=S.rua=!S.rua||vazio(S.rua)?1:S.rua,velhos=lotesVelhos(r);
+function loteVelho(r){const L=S.AL.bags.filter(b=>b.rua===r);if(new Set(L.map(chave)).size<2)return null;
+const ini=k=>Math.min(...S.AL.bags.filter(b=>chave(b)===k).map(b=>Date.parse(b.entrada_em)));return [...new Set(L.map(chave))].sort((a,b)=>ini(a)-ini(b))[0]}
+function drawLotes(){const p=S.perfil,D=S.AL,r=S.rua=S.rua||1;
 const nq=n=>D.bags.filter(b=>b.rua===n).length,achou=n=>S.hl&&D.bags.some(b=>b.rua===n&&chaveT(b)===S.hl);
 const botao=(n,nome,q,col)=>`<button class="${n===r?'sel':''} ${achou(n)?'achou':''}" style="${col}" onclick="S.rua=${n};drawLotes()">${nome}<small>${q}</small></button>`;
 const ruas=Array.from({length:9},(_,i)=>botao(i+1,'Rua '+(i+1),nq(i+1)+'/18','grid-row:1')).join('')+[[101,'1'],[102,'2/7'],[103,'9']].map(([n,c])=>botao(n,LOC[n],nq(n)+' bags',`grid-row:2;grid-column:${c}`)).join('');
